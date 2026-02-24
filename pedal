@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>南澳特攻隊｜沉浸式團隊任務體驗（計劃書）</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#121b33;
+      --text:#eef2ff;
+      --muted:#b7c0e1;
+      --line:rgba(255,255,255,.14);
+      --a:#66e5ff;
+      --b:#a78bfa;
+      --ok:#34d399;
+      --warn:#fbbf24;
+      --shadow:0 14px 30px rgba(0,0,0,.25);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 520px at 15% 10%, rgba(102,229,255,.16), transparent 55%),
+        radial-gradient(900px 520px at 85% 12%, rgba(167,139,250,.14), transparent 55%),
+        linear-gradient(180deg, var(--bg), #060a16 75%);
+      line-height:1.65;
+    }
+    .wrap{max-width:1100px;margin:0 auto;padding:22px 18px 44px;}
+    header{padding:14px 0 8px;}
+    .pill{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:7px 12px;border-radius:999px;
+      border:1px solid var(--line);background:rgba(255,255,255,.05);
+      color:var(--muted);font-size:13px;
+    }
+    h1{margin:14px 0 8px;font-size:30px;letter-spacing:.2px}
+    .subtitle{margin:0;max-width:78ch;color:var(--muted)}
+    .grid{
+      margin-top:16px;
+      display:grid;grid-template-columns:1.35fr .65fr;gap:14px;
+    }
+    @media (max-width: 980px){.grid{grid-template-columns:1fr}}
+    .card{
+      background:rgba(18,27,51,.82);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      padding:16px;
+      box-shadow:var(--shadow);
+    }
+    .card h2{
+      margin:0 0 10px;
+      font-size:16px;
+      display:flex;align-items:center;gap:10px;
+    }
+    .dot{width:10px;height:10px;border-radius:3px;background:var(--a);box-shadow:0 0 0 4px rgba(102,229,255,.14)}
+    .dot.p{background:var(--b);box-shadow:0 0 0 4px rgba(167,139,250,.14)}
+    .dot.g{background:var(--ok);box-shadow:0 0 0 4px rgba(52,211,153,.14)}
+    .dot.w{background:var(--warn);box-shadow:0 0 0 4px rgba(251,191,36,.14)}
+    .muted{color:var(--muted)}
+    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+    .tag{
+      font-size:12px;color:var(--muted);
+      padding:4px 10px;border-radius:999px;
+      border:1px solid var(--line);background:rgba(255,255,255,.04);
+    }
+    table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+    th,td{border-top:1px solid var(--line);padding:10px 8px;vertical-align:top}
+    th{color:#dbe3ff;font-weight:650;background:rgba(255,255,255,.03);text-align:left}
+    .callout{
+      margin-top:10px;padding:10px 12px;border-radius:12px;
+      background:rgba(102,229,255,.08);
+      border:1px solid rgba(102,229,255,.20);
+    }
+    .callout b{color:#f7f9ff}
+    ul{margin:8px 0 0 18px}
+    li{margin:6px 0}
+    .kpis{display:grid;gap:10px;margin-top:10px}
+    .kpi{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+    .kpi:first-child{border-top:0;padding-top:0}
+    .bar{height:10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08);overflow:hidden}
+    .bar i{display:block;height:100%;width:70%;background:linear-gradient(90deg,var(--a),var(--b))}
+    .num{font-variant-numeric:tabular-nums;font-weight:700}
+    .sticky{position:sticky;top:12px}
+    @media (max-width: 980px){.sticky{position:static}}
+    .hr{height:1px;background:var(--line);margin:12px 0}
+    .mono{font-variant-numeric:tabular-nums}
+    .price{
+      font-size:18px;font-weight:800;
+      color:#f3f6ff;
+    }
+    .note{font-size:12.5px;color:var(--muted)}
+    .two{
+      display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;
+    }
+    @media(max-width:720px){.two{grid-template-columns:1fr}}
+    .plan{
+      background:rgba(255,255,255,.03);
+      border:1px solid var(--line);
+      border-radius:16px;padding:12px;
+    }
+    .plan h3{margin:0 0 6px;font-size:15px}
+    .plan .price{margin-top:6px}
+    .footer{margin-top:14px;color:var(--muted);font-size:12.5px}
+    .btnprint{
+      float:right;
+      font-size:12px;color:var(--muted);
+      border:1px solid var(--line);background:rgba(255,255,255,.05);
+      padding:6px 10px;border-radius:10px;cursor:pointer;
+    }
+    .btnprint:hover{background:rgba(255,255,255,.08)}
+    @media print{
+      body{background:#fff;color:#000}
+      .card{box-shadow:none;background:#fff;border:1px solid #ddd}
+      .pill,.tag,.btnprint{display:none}
+      .muted,.note,.footer{color:#444}
+      .dot{box-shadow:none}
+      a{color:#000}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <button class="btnprint" onclick="window.print()">列印 / 存成 PDF</button>
+      <span class="pill">計劃書（網頁版）｜三梯次｜跨部門團隊建立 × 生命教育｜PEDAL 遊戲探索</span>
+      <h1>南澳特攻隊｜沉浸式團隊任務體驗（3 小時 × 3 梯）</h1>
+      <p class="subtitle">
+        本課程為南澳鄉公所跨部門團隊建立設計，以「小隊闖關任務」建立跨部門合作行為。
+        方案 A 將攀岩／垂降納入「任務元素」；方案 B 保留同樣任務架構但不含高點挑戰。
+        兩方案皆強調：<b>全員參與</b>、<b>角色分工</b>、<b>反思整合</b>，把學習帶回工作現場。
+      </p>
+      <div class="tags">
+        <span class="tag">跨部門協作</span>
+        <span class="tag">任務型學習</span>
+        <span class="tag">團隊溝通</span>
+        <span class="tag">信任與支持</span>
+        <span class="tag">生命教育</span>
+      </div>
+    </header>
+
+    <section class="grid">
+      <!-- LEFT -->
+      <div>
+        <div class="card">
+          <h2><span class="dot"></span>一、為什麼組織需要這堂課（必要性）</h2>
+          <div class="two">
+            <div>
+              <p class="muted">跨部門常見現象（可作提案理由）：</p>
+              <ul>
+                <li><b>資訊斷裂</b>：各做各的，合作靠臨時協調，成本升高。</li>
+                <li><b>角色誤解</b>：不了解彼此限制與壓力，容易互相貼標籤。</li>
+                <li><b>信任不足</b>：遇到壓力時傾向自保，支援系統薄弱。</li>
+                <li><b>缺乏共同語言</b>：想合作，但沒有可落地的溝通與分工框架。</li>
+              </ul>
+            </div>
+            <div>
+              <p class="muted">本課程可帶來的組織效益：</p>
+              <ul>
+                <li><b>把合作變成可練習的行為</b>：用任務推動協作，不靠口號。</li>
+                <li><b>建立橫向連結</b>：混編小隊讓不同部門互補分工。</li>
+                <li><b>提高協作效率</b>：把決策、溝通、支援模式帶回工作現場。</li>
+                <li><b>建構文化底座</b>：以尊重生命／安全責任／彼此支持作為共識。</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout">
+            <b>核心主張：</b> 這不是「活動型員工旅遊」，而是用任務系統讓跨部門同仁在安全架構下練習「信任、溝通、協作、承擔」，並產出可落地的工作行動。
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <h2><span class="dot p"></span>二、活動資訊（固定不變）</h2>
+          <table>
+            <tr><th style="width:150px;">日期</th><td class="mono">2026/06/10 – 2026/06/12（共三梯）</td></tr>
+            <tr><th>時間</th><td class="mono">13:00–16:00（每梯 3 小時）</td></tr>
+            <tr><th>地點</th><td>失親兒基金會利澤簡活動中心</td></tr>
+            <tr><th>對象</th><td>南澳鄉公所不同部門職員（跨部門混編小隊）</td></tr>
+            <tr><th>建議人數</th><td>每梯 30–50 人（6–8 人／隊，可依場地調整）</td></tr>
+            <tr><th>課程形式</th><td>小隊闖關任務 × 引導反思 × 行動帶回（PEDAL）</td></tr>
+          </table>
+          <p class="note">※ 本計畫書不呈現內部成本細項（供公所審閱與採購決策使用）。</p>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <h2><span class="dot g"></span>三、活動方法（PEDAL 行政版）</h2>
+          <p>
+            本課程採用 <b>PEDAL 遊戲探索學習法</b>，結合任務挑戰、角色分工、引導式對話與反思整合，
+            讓參與者在「可觀察的合作情境」中建立跨部門合作行為，並轉化為工作場域的實作行動。
+          </p>
+          <div class="kpis">
+            <div class="kpi">
+              <div>
+                <div class="num">P｜Play（建立安全感與連結）</div>
+                <div class="note">用快速互動破冰，讓跨部門進入合作狀態</div>
+              </div>
+              <div class="bar"><i style="width:72%"></i></div>
+            </div>
+            <div class="kpi">
+              <div>
+                <div class="num">E｜Explore（角色覺察與差異理解）</div>
+                <div class="note">看見不同部門視角與限制，形成互補分工</div>
+              </div>
+              <div class="bar"><i style="width:78%"></i></div>
+            </div>
+            <div class="kpi">
+              <div>
+                <div class="num">D｜Discover（洞察與同理對話）</div>
+                <div class="note">以引導問題整理合作模式與改善點</div>
+              </div>
+              <div class="bar"><i style="width:75%"></i></div>
+            </div>
+            <div class="kpi">
+              <div>
+                <div class="num">A｜Adventure（任務挑戰與協作實作）</div>
+                <div class="note">在壓力情境練習溝通、決策、支援與承擔</div>
+              </div>
+              <div class="bar"><i style="width:84%"></i></div>
+            </div>
+            <div class="kpi">
+              <div>
+                <div class="num">L｜Link / Life（整合與行動帶回）</div>
+                <div class="note">產出團隊共識與個人行動，落地到日常工作</div>
+              </div>
+              <div class="bar"><i style="width:80%"></i></div>
+            </div>
+          </div>
+
+          <div class="callout">
+            <b>設計原則：</b>「參與方式不同，但學習價值一致」——不強迫任何人進行高點挑戰；未參與者以策略、支援、紀錄等角色完整參與。
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <h2><span class="dot w"></span>四、課程內容（小隊闖關任務型｜3 小時）</h2>
+          <p class="muted">四段式：任務簡報 → 闖關任務 → 洞察整合 → 願景行動。兩方案皆採同一骨架，差異在「是否包含高點任務元素」。</p>
+          <table>
+            <thead>
+              <tr>
+                <th style="width:150px;">時間</th>
+                <th>模組</th>
+                <th style="width:45%;">具體活動內容</th>
+                <th>產出</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">13:00–13:15</td>
+                <td><b>任務簡報</b></td>
+                <td>
+                  分隊（6–8 人/隊）＋角色分工（策略、支援、安全口令、紀錄、執行）。
+                  說明：今天重點不是「誰敢上」，而是「團隊如何完成任務」。
+                </td>
+                <td>小隊成立、角色就位</td>
+              </tr>
+              <tr>
+                <td class="mono">13:15–13:30</td>
+                <td><b>Play｜破冰</b></td>
+                <td>跨部門快連結：3 人小組互訪（工作內容/近期壓力/期待）。</td>
+                <td>關係快速升溫</td>
+              </tr>
+              <tr>
+                <td class="mono">13:30–14:35</td>
+                <td><b>Adventure｜闖關任務</b></td>
+                <td>
+                  <ul>
+                    <li><b>任務主線：</b>「高點/任務物件取得」＋「地面拼圖整合」</li>
+                    <li><b>方案 A：</b>攀岩／垂降納入任務內容（由合格教練操作安全）</li>
+                    <li><b>方案 B：</b>以同樣任務邏輯，但改為地面協作任務（無高點挑戰）</li>
+                    <li><b>全員參與：</b>不上場者負責策略決策、支援鼓勵、安全口令、紀錄整合</li>
+                  </ul>
+                </td>
+                <td>取得任務卡/拼圖<br/>形成合作策略</td>
+              </tr>
+              <tr>
+                <td class="mono">14:35–15:05</td>
+                <td><b>Discover｜洞察整合</b></td>
+                <td>
+                  小隊整理：我們怎樣做決策？誰被看見？誰被忽略？
+                  把「合作盲點」轉成「改進點」。
+                </td>
+                <td>小隊洞察一句話</td>
+              </tr>
+              <tr>
+                <td class="mono">15:05–15:40</td>
+                <td><b>Link/Life｜願景與行動</b></td>
+                <td>
+                  每隊選 1 個關鍵字（信任/溝通/承擔/支持…）寫下「跨部門合作宣言」；
+                  每人寫 1 個回到工作現場可實踐的小行動。
+                </td>
+                <td>合作宣言＋個人行動</td>
+              </tr>
+              <tr>
+                <td class="mono">15:40–16:00</td>
+                <td><b>收束</b></td>
+                <td>全體回饋：我願意如何支持團隊？（一句話）＋品牌介紹。</td>
+                <td>共同語言與承諾</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <h2><span class="dot g"></span>五、預期學習成果（條列版）</h2>
+          <div class="two">
+            <div>
+              <p class="muted"><b>課程當天可觀察成果</b></p>
+              <ul>
+                <li>跨部門互動密度提升（主動提問/協助/回饋）</li>
+                <li>分工更清楚（策略—執行—支援—紀錄）</li>
+                <li>溝通更有效（決策更快、資訊更清楚）</li>
+                <li>支持文化可見（鼓勵、尊重差異、互相成就）</li>
+              </ul>
+            </div>
+            <div>
+              <p class="muted"><b>可作結案/後續追蹤成果</b></p>
+              <ul>
+                <li>每隊產出 1 句「跨部門合作宣言」（可張貼）</li>
+                <li>每人產出 1 個「可落地小行動」（可 30 天回顧）</li>
+                <li>回饋量表（1–5）：互信、理解他部門、合作意願、溝通清晰度</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <h2><span class="dot p"></span>六、教練簡介</h2>
+          <p><b>胡世禮 Terence Wu</b><br/>
+          生命教育、親子關係與團隊培訓教練</p>
+          <ul>
+            <li>PEDAL 遊戲探索教育模式創辦人</li>
+            <li>Points of You® Level 2 培訓引導師</li>
+            <li>具多年公共服務、團隊訓練與跨角色引導經驗</li>
+            <li>專長於跨部門團隊建立、生命教育引導與沉浸式任務設計</li>
+          </ul>
+        </div>
+
+        <div class="card" style="margin-top:14px;">
+          <h2><span class="dot"></span>七、執行單位</h2>
+          <p>
+            <b>同踏征途生命教育工作室</b><br/>
+            統一編號：95051014
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <aside>
+        <div class="card sticky">
+          <h2><span class="dot"></span>方案選擇（快速決策）</h2>
+
+          <div class="two">
+            <div class="plan">
+              <h3>方案 A｜高點任務版</h3>
+              <div class="note">包含攀岩／垂降任務元素＋完整團隊引導。不強迫參與，未參與者以角色分工完整投入。</div>
+              <div class="price">NT$ <span class="mono">1,200</span> / 人</div>
+            </div>
+            <div class="plan">
+              <h3>方案 B｜地面任務版</h3>
+              <div class="note">同樣任務架構與學習成果，但不包含高點挑戰，聚焦溝通、分工、決策與協作。</div>
+              <div class="price">NT$ <span class="mono">1,000</span> / 人</div>
+            </div>
+          </div>
+
+          <div class="hr"></div>
+
+          <h2><span class="dot g"></span>一句話價值</h2>
+          <p class="muted">
+            跨部門合作不是靠宣導，而是靠「共同任務中的行為練習」。
+            透過任務情境讓信任、支持、承擔具體化，並帶回工作現場，形成可持續的合作文化。
+          </p>
+
+          <div class="hr"></div>
+
+          <h2><span class="dot w"></span>行政備註（安全與參與）</h2>
+          <ul>
+            <li>高點任務由合格教練執行安全操作（若採方案 A）</li>
+            <li>不強迫參與高點挑戰；全程可用地面角色完成學習</li>
+            <li>課程重點：團隊合作與生命教育（尊重生命／安全責任／彼此支持）</li>
+          </ul>
+
+          <div class="footer">
+            <div class="mono">版本：vFinal（南澳特攻隊｜公所審閱版）</div>
+            <div>提示：可按右上角「列印 / 存成 PDF」輸出送簽檔。</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </div>
+</body>
+</html>
+index.html
